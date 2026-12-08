@@ -21,10 +21,7 @@ public class Main {
 
         List<Person> people = List.of(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
 
-        searchByName(people);
-        calculateAverageAge(people);
-        findOldestAge(people);
-        findYoungestAge(people);
+        findOldestAgeLambda(people);
 
     }
 
@@ -44,6 +41,22 @@ public class Main {
 
     }
 
+    public static void searchByNameLambda(List<Person> people) {
+        System.out.println("What name do you want to search for?");
+        String search = scanner.nextLine();
+
+        List<Person> matches = people.stream()
+                        .filter(p -> p.getLastName().contains(search) || p.getFirstName().contains(search))
+                        .toList();
+
+        printPeople(matches);
+
+    }
+
+    public static void printPeopleLambda(List<Person> people) {
+        people.stream().forEach(p -> System.out.println(p));
+    }
+
     public static void printPeople(List<Person> people) {
         for(Person p : people) {
             System.out.println(p);
@@ -59,6 +72,14 @@ public class Main {
         System.out.println((double) sum / people.size());
     }
 
+    public static void calculateAverageAgeLambda(List<Person> people) {
+        int sum = people.stream()
+                .map(p -> p.getAge())
+                .reduce(0, (temp, num) -> temp + num);
+
+        System.out.println((double) sum / people.size());
+    }
+
     public static void findOldestAge(List<Person> people) {
         int oldest = people.get(0).getAge();
         for(Person p : people) {
@@ -70,13 +91,22 @@ public class Main {
         System.out.println(oldest);
     }
 
+    public static void findOldestAgeLambda(List<Person> people) {
+        int oldest = people.stream()
+                        .map(p -> p.getAge())
+                        .sorted((nr1, nr2) -> nr2 - nr1)
+                        .findFirst()
+                        .get();
+
+        System.out.println(oldest);
+    }
+
     public static void findYoungestAge(List<Person> people) {
-        int youngest = people.get(0).getAge();
-        for(Person p : people) {
-            if(youngest > p.getAge()) {
-                youngest = p.getAge();
-            }
-        }
+        int youngest = people.stream()
+                .map(p -> p.getAge())
+                .sorted() // comparator
+                .findFirst()
+                .get();
 
         System.out.println(youngest);
     }

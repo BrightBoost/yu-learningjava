@@ -5,6 +5,9 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         // anonymous implementation
+        if(true) {
+            throw new NullPointerException("oh no");
+        }
         Calculator calculator = new Calculator() {
             @Override
             public double calc(double a, double b) {
