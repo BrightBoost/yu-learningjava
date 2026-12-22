@@ -9,7 +9,7 @@ import java.util.List;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    List<Product> findByCategory(String category);
-    List<Product> findByPriceBetween(BigDecimal min, BigDecimal max);
-    List<Product> findByName(String name);
+    List<Product> findByCategoryId(String category);
+    List<Product> findByUnitpriceBetween(BigDecimal min, BigDecimal max);
+    List<Product> findByProductname(String name);
 }
